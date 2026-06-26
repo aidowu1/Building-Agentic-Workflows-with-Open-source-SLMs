@@ -7,63 +7,22 @@ The projects include:
 
 **Multi-agent Research Assistant High Level Architecture**
 
-+-----------------------------------------------------+
-|                    Gradio UI                         |
-+------------------------+----------------------------+
-                         |
-                         v
-+-----------------------------------------------------+
-|                 Execution Agent                      |
-|  - Receives user request                             |
-|  - Invokes LangGraph workflow                        |
-|  - Streams intermediate outputs                      |
-+------------------------+----------------------------+
-                         |
-                         v
-+-----------------------------------------------------+
-|                  Planner Agent                       |
-|  - Task decomposition                                |
-|  - Agent routing                                     |
-|  - Workflow orchestration                            |
-+----------+---------------------+--------------------+
-           |                     |
-           |                     |
-           v                     v
-+------------------+    +-----------------------+
-| Research Agent   |    | Writer Agent          |
-| - RAG Retrieval  |--->| - Draft generation    |
-| - ChromaDB       |    | - Academic writing    |
-| - PDF knowledge  |    +-----------+-----------+
-+--------+---------+                |
-         |                          v
-         |                +----------------------+
-         +--------------->| Editor Agent         |
-                          | - Critique           |
-                          | - Improve draft      |
-                          | - Final refinement   |
-                          +----------+-----------+
-                                     |
-                                     v
-                           Final Response
-
+```mermaid
+flowchart TD
+    UI[Gradio UI] --> EA[Execution Agent\nReceives user request\nInvokes LangGraph workflow\nStreams intermediate outputs]
+    EA --> PA[Planner Agent\nTask decomposition\nAgent routing\nWorkflow orchestration]
+    PA --> RA[Research Agent\nRAG Retrieval\nChromaDB\nPDF knowledge]
+    PA --> WA[Writer Agent\nDraft generation\nAcademic writing]
+    RA --> ED[Editor Agent\nCritique\nImprove draft\nFinal refinement]
+    WA --> ED
+    ED --> FR[Final Response]
+```
 
 **Agentic Workflow**
 
-Planner
-   |
-   v
-Researcher
-   |
-   v
-Writer
-   |
-   v
-Editor Critique
-   |
-   +---- score < threshold ----+
-   |                           |
-   |                           v
-   +--------- Writer Revision <-+
-   |
-   v
-Final
+```mermaid
+flowchart TD
+    P[Planner] --> R[Researcher] --> W[Writer] --> E[Editor Critique]
+    E -->|score < threshold| W
+    E -->|score >= threshold| F[Final]
+```
