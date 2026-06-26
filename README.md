@@ -3,7 +3,7 @@
 
 The projects include:
 - __qwen-simple-chatbot__: Includes 4 notebooks that are used to demonstate the use SLMs to power simple Chatbots
-- __qwen-muliagent-research-assistant__: Is a multi-agent workflow reearch assistance chatbot
+- __qwen-multiagent-research-assistant__: Is a multi-agent workflow reearch assistance chatbot
 
 **Multi-agent Research Assistant High Level Architecture**
 
